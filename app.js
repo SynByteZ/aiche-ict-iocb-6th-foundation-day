@@ -142,7 +142,7 @@
 
   function runCeremonialSequence(name) {
     currentGuestName = name;
-    recipientNameDisplay.textContent = name;
+    recipientNameDisplay.textContent = `${name},`;
 
     if (prefersReducedMotion || !hasGsap) {
       completeRevealImmediately();

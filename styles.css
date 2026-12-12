@@ -1140,6 +1140,16 @@ body {
   .btn-action:last-child { grid-column: 1 / -1; }
 }
 
+@media (max-width: 360px) {
+  .card-actions-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-action {
+    white-space: normal;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
