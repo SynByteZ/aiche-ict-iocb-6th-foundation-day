@@ -12,6 +12,8 @@
   const nameError = document.getElementById('name-error');
 
   const ceremonyEnvelope = document.getElementById('ceremony-envelope');
+  const ceremonyFlare = document.getElementById('ceremony-flare');
+  const invitationCard = document.getElementById('invitation-card');
   const openingStatusText = document.getElementById('opening-status-text');
   const peekGuestName = document.getElementById('peek-guest-name');
   const recipientNameDisplay = document.getElementById('recipient-name-display');
@@ -78,6 +80,7 @@
 
     // Reset animation classes
     ceremonyEnvelope.classList.remove('step-unseal', 'step-open', 'step-rise');
+    if (ceremonyFlare) ceremonyFlare.classList.remove('is-blooming');
     openingStatusText.textContent = 'Unsealing your personal invitation…';
     openingStatusText.style.opacity = '1';
 
@@ -90,6 +93,7 @@
 
     ceremonyTimers.push(setTimeout(() => {
       ceremonyEnvelope.classList.add('step-unseal');
+      if (ceremonyFlare) ceremonyFlare.classList.add('is-blooming');
     }, 350));
 
     ceremonyTimers.push(setTimeout(() => {
@@ -258,4 +262,24 @@
       labelSpan.textContent = originalLabel;
     }
   });
+  // Subtle desktop foil sheen & gentle tilt on invitation card
+  if (invitationCard && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    invitationCard.addEventListener('mousemove', (e) => {
+      const rect = invitationCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      invitationCard.style.setProperty('--mx', `${px}%`);
+      invitationCard.style.setProperty('--my', `${py}%`);
+
+      const tiltY = ((x / rect.width) - 0.5) * 3.2;
+      const tiltX = (0.5 - (y / rect.height)) * 2.4;
+      invitationCard.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+    });
+
+    invitationCard.addEventListener('mouseleave', () => {
+      invitationCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
 })();

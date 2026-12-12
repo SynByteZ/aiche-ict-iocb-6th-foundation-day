@@ -126,11 +126,11 @@
     drawLaurelSide(-1);
 
     // Central medallion
-    ctx.fillStyle = 'rgba(255, 253, 248, 0.9)';
+    ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
     ctx.strokeStyle = '#C8A86B';
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
-    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 54, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
@@ -138,19 +138,24 @@
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 4]);
     ctx.beginPath();
-    ctx.arc(cx, cy, 45, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 47, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '700 68px Cinzel, Georgia, serif';
+    const numGrad = ctx.createLinearGradient(cx - 24, cy - 36, cx + 24, cy + 36);
+    numGrad.addColorStop(0, '#DFC48E');
+    numGrad.addColorStop(0.45, '#B8924C');
+    numGrad.addColorStop(0.75, '#0B1A33');
+    numGrad.addColorStop(1, '#17335E');
+    ctx.fillStyle = numGrad;
+    ctx.font = '700 70px Cinzel, Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('6', cx, cy - 4);
 
     ctx.fillStyle = '#9B7B3E';
-    ctx.font = '600 13px Cinzel, Georgia, serif';
-    ctx.fillText('Y E A R S', cx, cy + 32);
+    ctx.font = '700 13px Cinzel, Georgia, serif';
+    ctx.fillText('Y E A R S', cx, cy + 34);
 
     ctx.restore();
   }
@@ -178,14 +183,20 @@
     ctx.fillStyle = grad;
     ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
-    // Double ornamental borders
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.8)';
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(pad + 22, pad + 22, W - (pad + 22) * 2, H - (pad + 22) * 2);
+    // Triple ornamental borders
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.85)';
+    ctx.lineWidth = 2.6;
+    ctx.strokeRect(pad + 20, pad + 20, W - (pad + 20) * 2, H - (pad + 20) * 2);
 
-    ctx.strokeStyle = 'rgba(11, 26, 51, 0.25)';
+    ctx.strokeStyle = 'rgba(27, 107, 64, 0.35)';
+    ctx.lineWidth = 1.1;
+    ctx.strokeRect(pad + 28, pad + 28, W - (pad + 28) * 2, H - (pad + 28) * 2);
+
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.55)';
     ctx.lineWidth = 1.2;
-    ctx.strokeRect(pad + 34, pad + 34, W - (pad + 34) * 2, H - (pad + 34) * 2);
+    ctx.setLineDash([2, 6]);
+    ctx.strokeRect(pad + 36, pad + 36, W - (pad + 36) * 2, H - (pad + 36) * 2);
+    ctx.setLineDash([]);
 
     // Corner ornaments
     drawCornerOrnament(ctx, pad + 36, pad + 36, 1, 1);
@@ -195,7 +206,23 @@
 
     const cx = W / 2;
 
-    // Official Logo at Top
+    // Official Logo Crest Row at Top (2020 — LOGO — 2026)
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#9B7B3E';
+    ctx.font = '600 18px Cinzel, Georgia, serif';
+    ctx.fillText('2020', cx - 175, 180);
+    ctx.fillText('2026', cx + 175, 180);
+
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.65)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 135, 180);
+    ctx.lineTo(cx - 86, 180);
+    ctx.moveTo(cx + 86, 180);
+    ctx.lineTo(cx + 135, 180);
+    ctx.stroke();
+
     try {
       const logo = await loadLogoImage('assets/aiche-logo.jpg');
       const logoSize = 136;
