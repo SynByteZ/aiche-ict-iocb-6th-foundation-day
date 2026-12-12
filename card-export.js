@@ -324,11 +324,24 @@
     const plaqueY = y + 20;
     const plaqueW = 640;
     const plaqueH = 128;
-    ctx.fillStyle = 'rgba(11, 26, 51, 0.045)';
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.68)';
-    ctx.lineWidth = 1.8;
+    ctx.fillStyle = 'rgba(11, 26, 51, 0.05)';
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.72)';
+    ctx.lineWidth = 2;
     ctx.fillRect(cx - plaqueW / 2, plaqueY, plaqueW, plaqueH);
     ctx.strokeRect(cx - plaqueW / 2, plaqueY, plaqueW, plaqueH);
+
+    // Corner gold studs
+    ctx.fillStyle = '#947338';
+    [
+      [cx - plaqueW / 2 + 10, plaqueY + 10],
+      [cx + plaqueW / 2 - 10, plaqueY + 10],
+      [cx - plaqueW / 2 + 10, plaqueY + plaqueH - 10],
+      [cx + plaqueW / 2 - 10, plaqueY + plaqueH - 10]
+    ].forEach(([sx, sy]) => {
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
 
     ctx.fillStyle = '#0B1A33';
     ctx.font = '600 26px Cinzel, Georgia, serif';
@@ -354,10 +367,19 @@
       42
     );
 
-    // Legacy Signature Line
+    // Legacy Signature Line with top & bottom gold rules
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 280, y + 4);
+    ctx.lineTo(cx + 280, y + 4);
+    ctx.moveTo(cx - 280, y + 52);
+    ctx.lineTo(cx + 280, y + 52);
+    ctx.stroke();
+
     ctx.fillStyle = '#1B6B40';
     ctx.font = 'italic 600 31px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Once an AIChEICTian, Always an AIChEICTian.', cx, y + 26);
+    ctx.fillText('Once an AIChEICTian, Always an AIChEICTian.', cx, y + 36);
 
     // Sign-off
     ctx.fillStyle = '#46546A';
