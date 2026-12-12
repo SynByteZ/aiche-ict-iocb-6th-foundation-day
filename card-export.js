@@ -1,5 +1,5 @@
 /* ==========================================================================
-   High-Resolution Personalized Invitation Card Exporter (1200 x 1680 PNG)
+   High-Resolution Personalized Invitation Exporter (2160 x 3024 PNG)
    ========================================================================== */
 
 (function () {
@@ -10,8 +10,7 @@
 
     for (let i = 0; i < words.length; i += 1) {
       const testLine = line + words[i] + ' ';
-      const metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && i > 0) {
+      if (ctx.measureText(testLine).width > maxWidth && i > 0) {
         ctx.fillText(line.trim(), x, currentY);
         line = words[i] + ' ';
         currentY += lineHeight;
@@ -40,28 +39,28 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(flipX, flipY);
-    ctx.strokeStyle = '#9B7B3E';
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#B8914B';
+    ctx.lineWidth = 3.6;
     ctx.beginPath();
-    ctx.moveTo(0, 74);
-    ctx.lineTo(0, 16);
-    ctx.quadraticCurveTo(0, 0, 16, 0);
-    ctx.lineTo(74, 0);
+    ctx.moveTo(0, 128);
+    ctx.lineTo(0, 28);
+    ctx.quadraticCurveTo(0, 0, 28, 0);
+    ctx.lineTo(128, 0);
     ctx.stroke();
 
-    ctx.lineWidth = 1.2;
-    ctx.globalAlpha = 0.7;
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.72;
     ctx.beginPath();
-    ctx.moveTo(12, 62);
-    ctx.lineTo(12, 22);
-    ctx.quadraticCurveTo(12, 12, 22, 12);
-    ctx.lineTo(62, 12);
+    ctx.moveTo(22, 108);
+    ctx.lineTo(22, 38);
+    ctx.quadraticCurveTo(22, 22, 38, 22);
+    ctx.lineTo(108, 22);
     ctx.stroke();
 
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#9B7B3E';
+    ctx.fillStyle = '#B8914B';
     ctx.beginPath();
-    ctx.arc(20, 20, 3.5, 0, Math.PI * 2);
+    ctx.arc(36, 36, 6, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -69,53 +68,53 @@
   function drawSixthEmblem(ctx, cx, cy) {
     ctx.save();
 
-    // Subtle molecular orbital rings
-    ctx.strokeStyle = 'rgba(200, 168, 107, 0.55)';
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash([5, 5]);
+    // Molecular orbitals
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.58)';
+    ctx.lineWidth = 2.6;
+    ctx.setLineDash([8, 8]);
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-0.34);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 118, 44, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 210, 78, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(27, 107, 64, 0.42)';
+    ctx.strokeStyle = 'rgba(6, 72, 59, 0.45)';
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(0.34);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 118, 44, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 210, 78, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
     ctx.setLineDash([]);
 
-    // Laurel arcs
+    // Symmetrical Antique-Gold Laurels
     const drawLaurelSide = (dir) => {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(dir, 1);
-      ctx.strokeStyle = '#B8924C';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#B8914B';
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
-      ctx.moveTo(-54, 62);
-      ctx.bezierCurveTo(-88, 34, -92, -16, -72, -56);
+      ctx.moveTo(-98, 112);
+      ctx.bezierCurveTo(-158, 62, -166, -28, -130, -100);
       ctx.stroke();
 
       const leaves = [
-        [-68, 44, -0.5],
-        [-78, 20, -0.35],
-        [-82, -6, -0.15],
-        [-78, -32, 0.1]
+        [-122, 78, -0.5],
+        [-140, 36, -0.35],
+        [-148, -10, -0.15],
+        [-140, -58, 0.1]
       ];
-      ctx.fillStyle = 'rgba(200, 168, 107, 0.35)';
+      ctx.fillStyle = 'rgba(228, 197, 139, 0.36)';
       leaves.forEach(([lx, ly, rot]) => {
         ctx.save();
         ctx.translate(lx, ly);
         ctx.rotate(rot);
         ctx.beginPath();
-        ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 20, 10, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
@@ -125,281 +124,276 @@
     drawLaurelSide(1);
     drawLaurelSide(-1);
 
-    // Central medallion
-    ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
-    ctx.strokeStyle = '#C8A86B';
-    ctx.lineWidth = 2.6;
+    // Central Crest
+    ctx.fillStyle = '#FFF9EC';
+    ctx.strokeStyle = '#B8914B';
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(cx, cy, 54, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 96, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(16, 36, 71, 0.35)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(6, 20, 38, 0.38)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 7]);
     ctx.beginPath();
-    ctx.arc(cx, cy, 47, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 84, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const numGrad = ctx.createLinearGradient(cx - 24, cy - 36, cx + 24, cy + 36);
-    numGrad.addColorStop(0, '#DFC48E');
-    numGrad.addColorStop(0.45, '#B8924C');
-    numGrad.addColorStop(0.75, '#0B1A33');
-    numGrad.addColorStop(1, '#17335E');
+    const numGrad = ctx.createLinearGradient(cx - 42, cy - 64, cx + 42, cy + 64);
+    numGrad.addColorStop(0, '#E4C58B');
+    numGrad.addColorStop(0.45, '#B8914B');
+    numGrad.addColorStop(0.85, '#061426');
+    numGrad.addColorStop(1, '#0B213B');
     ctx.fillStyle = numGrad;
-    ctx.font = '700 70px Cinzel, Georgia, serif';
+    ctx.font = '700 128px "Bodoni Moda", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('6', cx, cy - 4);
+    ctx.fillText('6', cx, cy - 6);
 
-    ctx.fillStyle = '#9B7B3E';
-    ctx.font = '700 13px Cinzel, Georgia, serif';
-    ctx.fillText('Y E A R S', cx, cy + 34);
+    ctx.fillStyle = '#947338';
+    ctx.font = '700 22px Cinzel, Georgia, serif';
+    ctx.fillText('Y E A R S', cx, cy + 62);
 
     ctx.restore();
   }
 
-  async function downloadPersonalizedCard(recipientName) {
+  async function renderCardDataUrl(recipientName) {
     await document.fonts.ready;
 
-    const W = 1200;
-    const H = 1680;
+    const W = 2160;
+    const H = 3024;
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Outer royal navy frame
-    ctx.fillStyle = '#0B1A33';
+    // Midnight Navy border backdrop
+    ctx.fillStyle = '#061426';
     ctx.fillRect(0, 0, W, H);
 
-    // Ivory parchment card body
-    const pad = 44;
+    // Royal Ivory to Vintage Parchment paper body
+    const pad = 76;
     const grad = ctx.createLinearGradient(0, pad, 0, H - pad);
-    grad.addColorStop(0, '#FFFDF8');
-    grad.addColorStop(0.55, '#FAF5EA');
-    grad.addColorStop(1, '#F3EAD7');
+    grad.addColorStop(0, '#FFF9EC');
+    grad.addColorStop(0.55, '#FBF3E2');
+    grad.addColorStop(1, '#F6EBD5');
     ctx.fillStyle = grad;
     ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
-    // Outer gold border + Inner Sovereign Palace Arch
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.85)';
-    ctx.lineWidth = 2.6;
-    ctx.strokeRect(pad + 20, pad + 20, W - (pad + 20) * 2, H - (pad + 20) * 2);
+    // Outer Antique Gold & Inner Emerald Engraved Borders
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.88)';
+    ctx.lineWidth = 4.4;
+    ctx.strokeRect(pad + 36, pad + 36, W - (pad + 36) * 2, H - (pad + 36) * 2);
 
-    ctx.strokeStyle = 'rgba(27, 107, 64, 0.36)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.roundRect(pad + 32, pad + 32, W - (pad + 32) * 2, H - (pad + 32) * 2, [340, 340, 10, 10]);
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(6, 72, 59, 0.36)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(pad + 56, pad + 56, W - (pad + 56) * 2, H - (pad + 56) * 2);
 
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.42)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(pad + 40, pad + 40, W - (pad + 40) * 2, H - (pad + 40) * 2, [332, 332, 8, 8]);
-    ctx.stroke();
-
-    // Corner ornaments
-    drawCornerOrnament(ctx, pad + 36, pad + 36, 1, 1);
-    drawCornerOrnament(ctx, W - pad - 36, pad + 36, -1, 1);
-    drawCornerOrnament(ctx, pad + 36, H - pad - 36, 1, -1);
-    drawCornerOrnament(ctx, W - pad - 36, H - pad - 36, -1, -1);
+    // Corner Ornaments
+    drawCornerOrnament(ctx, pad + 58, pad + 58, 1, 1);
+    drawCornerOrnament(ctx, W - pad - 58, pad + 58, -1, 1);
+    drawCornerOrnament(ctx, pad + 58, H - pad - 58, 1, -1);
+    drawCornerOrnament(ctx, W - pad - 58, H - pad - 58, -1, -1);
 
     const cx = W / 2;
 
-    // Official Logo Crest Row at Top (2020 — LOGO — 2026)
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#9B7B3E';
-    ctx.font = '600 18px Cinzel, Georgia, serif';
-    ctx.fillText('2020', cx - 175, 180);
-    ctx.fillText('2026', cx + 175, 180);
-
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.65)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(cx - 135, 180);
-    ctx.lineTo(cx - 86, 180);
-    ctx.moveTo(cx + 86, 180);
-    ctx.lineTo(cx + 135, 180);
-    ctx.stroke();
-
+    // Official Logo at Top
     try {
       const logo = await loadLogoImage('assets/aiche-logo.jpg');
-      const logoSize = 136;
-      const ly = 112;
+      const logoSize = 236;
+      const ly = 190;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, ly + logoSize / 2, logoSize / 2 + 4, 0, Math.PI * 2);
+      ctx.arc(cx, ly + logoSize / 2, logoSize / 2 + 8, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#C8A86B';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#B8914B';
       ctx.stroke();
       ctx.clip();
-      ctx.drawImage(logo, cx - logoSize / 2 + 6, ly + 6, logoSize - 12, logoSize - 12);
+      ctx.drawImage(logo, cx - logoSize / 2 + 10, ly + 10, logoSize - 20, logoSize - 20);
       ctx.restore();
     } catch (_) {
-      // Continue gracefully if image fails to load
+      // Graceful fallback
     }
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
 
-    // Chapter Kicker & Subtitle
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '700 23px Cinzel, Georgia, serif';
-    ctx.fillText('AIChE ICT-IOCB STUDENT CHAPTER', cx, 296);
+    // Institutional Header & Subtitle
+    ctx.fillStyle = '#061426';
+    ctx.font = '700 42px Cinzel, Georgia, serif';
+    ctx.fillText('AIChE ICT-IOCB STUDENT CHAPTER', cx, 520);
 
-    ctx.fillStyle = '#1B6B40';
-    ctx.font = 'italic 500 28px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Celebrating a Legacy of Excellence', cx, 336);
+    ctx.fillStyle = '#06483B';
+    ctx.font = 'italic 500 50px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Celebrating a Legacy of Excellence', cx, 590);
 
     // 6th Anniversary Emblem
-    drawSixthEmblem(ctx, cx, 434);
+    drawSixthEmblem(ctx, cx, 770);
 
-    // Personalized Salutation
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '600 40px "Cormorant Garamond", Georgia, serif';
-    const salutation = `Dear ${recipientName},`;
-    ctx.fillText(salutation, cx, 558);
+    // Calligraphic Salutation (Great Vibes)
+    ctx.fillStyle = '#061426';
+    ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+    const prefix = 'Dear ';
+    const suffix = ',';
+    const prefixW = ctx.measureText(prefix).width;
 
-    // Body Lead
-    ctx.fillStyle = '#142138';
-    ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+    ctx.font = '400 108px "Great Vibes", "Cormorant Garamond", cursive';
+    const nameW = ctx.measureText(recipientName).width;
+
+    ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+    const suffixW = ctx.measureText(suffix).width;
+
+    const totalW = prefixW + nameW + suffixW + 16;
+    const startX = cx - totalW / 2;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#061426';
+    ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(prefix, startX, 995);
+
+    ctx.fillStyle = '#06483B';
+    ctx.font = '400 108px "Great Vibes", "Cormorant Garamond", cursive';
+    ctx.fillText(recipientName, startX + prefixW + 8, 998);
+
+    ctx.fillStyle = '#061426';
+    ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(suffix, startX + prefixW + nameW + 14, 995);
+
+    ctx.textAlign = 'center';
+
+    // Body Lead (EB Garamond)
+    ctx.fillStyle = '#0A182B';
+    ctx.font = '400 54px "EB Garamond", Georgia, serif';
     let y = wrapText(
       ctx,
       'Every milestone becomes more meaningful when celebrated with the people who make our journey extraordinary.',
       cx,
-      622,
-      860,
-      44
+      1110,
+      1540,
+      78
     );
 
-    ctx.fillStyle = '#46546A';
-    ctx.font = 'italic 400 29px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#455367';
+    ctx.font = 'italic 400 52px "EB Garamond", Georgia, serif';
     y = wrapText(
       ctx,
       'It is our distinct pleasure to invite you to join us in celebrating the',
       cx,
-      y + 18,
-      860,
-      40
+      y + 32,
+      1540,
+      72
     );
 
-    // Occasion Title
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '700 60px Cinzel, Georgia, serif';
-    ctx.fillText('6th Foundation Day', cx, y + 66);
+    // Occasion Title (Playfair Display)
+    ctx.fillStyle = '#061426';
+    ctx.font = '700 108px "Playfair Display", Georgia, serif';
+    ctx.fillText('6th Foundation Day', cx, y + 116);
 
-    ctx.fillStyle = '#9B7B3E';
-    ctx.font = 'italic 600 29px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Six Years of Excellence. A Lifetime of Belonging.', cx, y + 112);
+    ctx.fillStyle = '#B8914B';
+    ctx.font = 'italic 600 52px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Six Years of Excellence. A Lifetime of Belonging.', cx, y + 194);
 
-    // Divider
-    ctx.strokeStyle = 'rgba(200, 168, 107, 0.75)';
-    ctx.lineWidth = 1.5;
+    // Ornamental Divider
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.78)';
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
-    ctx.moveTo(cx - 170, y + 144);
-    ctx.lineTo(cx - 22, y + 144);
-    ctx.moveTo(cx + 22, y + 144);
-    ctx.lineTo(cx + 170, y + 144);
+    ctx.moveTo(cx - 290, y + 250);
+    ctx.lineTo(cx - 38, y + 250);
+    ctx.moveTo(cx + 38, y + 250);
+    ctx.lineTo(cx + 290, y + 250);
     ctx.stroke();
-    ctx.fillStyle = '#9B7B3E';
-    ctx.font = '20px Georgia, serif';
-    ctx.fillText('✦', cx, y + 151);
+    ctx.fillStyle = '#B8914B';
+    ctx.font = '32px Georgia, serif';
+    ctx.fillText('◆', cx, y + 260);
 
     // Celebration Narrative
-    ctx.fillStyle = '#142138';
-    ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#0A182B';
+    ctx.font = '400 54px "EB Garamond", Georgia, serif';
     y = wrapText(
       ctx,
       'Celebrating six remarkable years of innovation, leadership, excellence, friendship and the enduring spirit of AIChE ICT-IOCB.',
       cx,
-      y + 196,
-      860,
-      42
+      y + 340,
+      1540,
+      76
     );
 
-    // Event Details Plaque
-    const plaqueY = y + 20;
-    const plaqueW = 640;
-    const plaqueH = 128;
-    ctx.fillStyle = 'rgba(11, 26, 51, 0.05)';
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.72)';
-    ctx.lineWidth = 2;
+    // Date & Time Plaque
+    const plaqueY = y + 36;
+    const plaqueW = 1140;
+    const plaqueH = 228;
+    ctx.fillStyle = 'rgba(6, 20, 38, 0.045)';
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.72)';
+    ctx.lineWidth = 3.2;
     ctx.fillRect(cx - plaqueW / 2, plaqueY, plaqueW, plaqueH);
     ctx.strokeRect(cx - plaqueW / 2, plaqueY, plaqueW, plaqueH);
 
-    // Corner gold studs
-    ctx.fillStyle = '#947338';
-    [
-      [cx - plaqueW / 2 + 10, plaqueY + 10],
-      [cx + plaqueW / 2 - 10, plaqueY + 10],
-      [cx - plaqueW / 2 + 10, plaqueY + plaqueH - 10],
-      [cx + plaqueW / 2 - 10, plaqueY + plaqueH - 10]
-    ].forEach(([sx, sy]) => {
-      ctx.beginPath();
-      ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    ctx.fillStyle = '#061426';
+    ctx.font = '600 46px Cinzel, Georgia, serif';
+    ctx.fillText('Monday, 14 December 2026', cx, plaqueY + 88);
 
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '600 26px Cinzel, Georgia, serif';
-    ctx.fillText('Monday, 14 December 2026', cx, plaqueY + 50);
-
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.55)';
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.65)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(cx - 80, plaqueY + 69);
-    ctx.lineTo(cx + 80, plaqueY + 69);
+    ctx.moveTo(cx - 140, plaqueY + 122);
+    ctx.lineTo(cx + 140, plaqueY + 122);
     ctx.stroke();
 
-    ctx.fillText('5:00 PM onwards (IST)', cx, plaqueY + 102);
+    ctx.fillText('5:00 PM onwards (IST)', cx, plaqueY + 182);
 
     // Closing Message
-    ctx.fillStyle = '#142138';
-    ctx.font = '400 29px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#0A182B';
+    ctx.font = '400 52px "EB Garamond", Georgia, serif';
     y = wrapText(
       ctx,
       'Your presence will make this momentous occasion even more special as we honour our journey, celebrate our achievements and embrace the possibilities that lie ahead.',
       cx,
-      plaqueY + plaqueH + 56,
-      860,
-      42
+      plaqueY + plaqueH + 98,
+      1540,
+      74
     );
 
-    // Legacy Signature Line with top & bottom gold rules
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.45)';
-    ctx.lineWidth = 1.2;
+    // Legacy Motto
+    ctx.strokeStyle = 'rgba(184, 145, 75, 0.45)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(cx - 280, y + 4);
-    ctx.lineTo(cx + 280, y + 4);
-    ctx.moveTo(cx - 280, y + 52);
-    ctx.lineTo(cx + 280, y + 52);
+    ctx.moveTo(cx - 500, y + 16);
+    ctx.lineTo(cx + 500, y + 16);
+    ctx.moveTo(cx - 500, y + 104);
+    ctx.lineTo(cx + 500, y + 104);
     ctx.stroke();
 
-    ctx.fillStyle = '#1B6B40';
-    ctx.font = 'italic 600 31px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Once an AIChEICTian, Always an AIChEICTian.', cx, y + 36);
+    ctx.fillStyle = '#06483B';
+    ctx.font = 'italic 600 56px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Once an AIChEICTian, Always an AIChEICTian.', cx, y + 74);
 
     // Sign-off
-    ctx.fillStyle = '#46546A';
-    ctx.font = 'italic 400 26px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('With warm regards,', cx, y + 84);
+    ctx.fillStyle = '#455367';
+    ctx.font = 'italic 400 48px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('With warm regards,', cx, y + 178);
 
-    ctx.fillStyle = '#0B1A33';
-    ctx.font = '700 24px Cinzel, Georgia, serif';
-    ctx.fillText('AIChE ICT-IOCB Student Chapter', cx, y + 122);
+    ctx.fillStyle = '#061426';
+    ctx.font = '700 44px Cinzel, Georgia, serif';
+    ctx.fillText('AIChE ICT-IOCB Student Chapter', cx, y + 244);
 
+    return canvas.toDataURL('image/png', 1.0);
+  }
+
+  async function downloadPersonalizedCard(recipientName) {
+    const dataUrl = await renderCardDataUrl(recipientName);
     const safeSlug = recipientName.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'Guest';
     const link = document.createElement('a');
     link.download = `AIChE-ICT-IOCB-6th-Foundation-Day-${safeSlug}.png`;
-    link.href = canvas.toDataURL('image/png', 1.0);
+    link.href = dataUrl;
     link.click();
   }
 
   window.CardExporter = {
-    download: downloadPersonalizedCard
+    download: downloadPersonalizedCard,
+    renderDataUrl: renderCardDataUrl
   };
 })();

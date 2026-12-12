@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ceremonial Ambient Music (Web Audio API — Zero External Audio Dependencies)
-   Warm, serene royal string/harp progression that starts only on interaction.
+   Ceremonial Ambient Music & Soft Wax-Release Sound (Web Audio API)
+   Gentle grand piano, soft strings, delicate harp & subtle wax seal chime.
    ========================================================================== */
 
 (function () {
@@ -13,12 +13,12 @@
       this.loopTimer = null;
       this.chordIndex = 0;
 
-      // D Major 9 -> B Minor 7 -> G Major 7 -> A6sus4 (warm, uplifting, dignified)
+      // Warm ceremonial progression (Dmaj9 -> Bm7 -> Gmaj7 -> A6)
       this.chords = [
-        [293.66, 440.0, 554.37, 659.25], // Dmaj9
-        [246.94, 369.99, 440.0, 587.33], // Bm7
-        [196.0, 392.0, 493.88, 587.33],  // Gmaj7
-        [220.0, 329.63, 440.0, 554.37]   // A6
+        [293.66, 440.0, 554.37, 659.25],
+        [246.94, 369.99, 440.0, 587.33],
+        [196.0, 392.0, 493.88, 587.33],
+        [220.0, 329.63, 440.0, 554.37]
       ];
     }
 
@@ -43,30 +43,49 @@
 
       this.isPlaying = true;
       const now = this.ctx.currentTime;
-      const targetGain = this.isMuted ? 0.0001 : 0.14;
+      const targetGain = this.isMuted ? 0.0001 : 0.13;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(targetGain, now + 1.8);
+      this.masterGain.gain.exponentialRampToValueAtTime(targetGain, now + 2.2);
 
       this.playCycle();
       this.loopTimer = setInterval(() => this.playCycle(), 4800);
+    }
+
+    playWaxRelease() {
+      this.init();
+      if (!this.ctx || this.isMuted) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      const now = this.ctx.currentTime;
+      // Soft tactile paper/wax release + delicate golden bell harmonic
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.18);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.8);
     }
 
     playCycle() {
       if (!this.ctx || !this.isPlaying || this.isMuted) return;
       const chord = this.chords[this.chordIndex % this.chords.length];
       this.chordIndex += 1;
-
       const now = this.ctx.currentTime;
 
-      // Soft warm pad
       chord.slice(0, 3).forEach((freq) => {
-        this.triggerPadNote(freq * 0.5, now, 4.6, 0.14);
+        this.triggerPadNote(freq * 0.5, now, 4.6, 0.13);
       });
 
-      // Gentle harp-like arpeggio
       chord.forEach((freq, idx) => {
-        this.triggerHarpNote(freq, now + idx * 0.42, 2.8, 0.12);
+        this.triggerHarpNote(freq, now + idx * 0.44, 2.9, 0.11);
       });
     }
 
@@ -77,9 +96,8 @@
 
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, startTime);
-
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(900, startTime);
+      filter.frequency.setValueAtTime(850, startTime);
 
       gain.gain.setValueAtTime(0.0001, startTime);
       gain.gain.linearRampToValueAtTime(peakGain, startTime + 1.1);
@@ -122,7 +140,7 @@
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(this.isMuted ? 0.0001 : 0.14, now + 0.35);
+      this.masterGain.gain.exponentialRampToValueAtTime(this.isMuted ? 0.0001 : 0.13, now + 0.35);
 
       return this.isMuted;
     }
