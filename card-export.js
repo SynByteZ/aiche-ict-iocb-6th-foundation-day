@@ -183,20 +183,22 @@
     ctx.fillStyle = grad;
     ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
-    // Triple ornamental borders
+    // Outer gold border + Inner Sovereign Palace Arch
     ctx.strokeStyle = 'rgba(184, 146, 76, 0.85)';
     ctx.lineWidth = 2.6;
     ctx.strokeRect(pad + 20, pad + 20, W - (pad + 20) * 2, H - (pad + 20) * 2);
 
-    ctx.strokeStyle = 'rgba(27, 107, 64, 0.35)';
-    ctx.lineWidth = 1.1;
-    ctx.strokeRect(pad + 28, pad + 28, W - (pad + 28) * 2, H - (pad + 28) * 2);
+    ctx.strokeStyle = 'rgba(27, 107, 64, 0.36)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(pad + 32, pad + 32, W - (pad + 32) * 2, H - (pad + 32) * 2, [340, 340, 10, 10]);
+    ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(184, 146, 76, 0.55)';
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([2, 6]);
-    ctx.strokeRect(pad + 36, pad + 36, W - (pad + 36) * 2, H - (pad + 36) * 2);
-    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.42)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(pad + 40, pad + 40, W - (pad + 40) * 2, H - (pad + 40) * 2, [332, 332, 8, 8]);
+    ctx.stroke();
 
     // Corner ornaments
     drawCornerOrnament(ctx, pad + 36, pad + 36, 1, 1);
